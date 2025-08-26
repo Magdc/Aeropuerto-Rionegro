@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}Vuelos Rionegro{% endblock %}</title>
+</head>
+<body>
+  <h1>Gestión de Vuelos – Alcaldía de Rionegro</h1>
+  <nav>
+    <a href="{% url 'home' %}">Inicio</a> |
+    <a href="{% url 'vuelos:registrar' %}">Registrar vuelos</a> |
+    <a href="{% url 'vuelos:listar' %}">Listar vuelos</a> |
+    <a href="{% url 'vuelos:estadisticas' %}">Estadísticas</a>
+  </nav>
+  <hr>
+
+  {% block content %}{% endblock %}
+</body>
+</html>

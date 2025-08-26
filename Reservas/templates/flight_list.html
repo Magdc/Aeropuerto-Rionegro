@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Lista de vuelos{% endblock %}
+{% block content %}
+  <h2>Lista de vuelos</h2>
+
+  {% if vuelos %}
+    <table border="1" cellpadding="5">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Tipo</th>
+          <th>Precio</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for v in vuelos %}
+          <tr>
+            <td>{{ v.id }}</td>
+            <td>
+              {% if v.tipo == "Internacional" %}
+                <b>{{ v.nombre }}</b>
+              {% else %}
+                {{ v.nombre }}
+              {% endif %}
+            </td>
+            <td>{{ v.tipo }}</td>
+            <td>
+              {% if v.tipo == "Nacional" %}
+                <span style="color:blue;">${{ v.precio }}</span>
+              {% else %}
+                ${{ v.precio }}
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>No hay vuelos registrados.</p>
+  {% endif %}
+{% endblock %}
